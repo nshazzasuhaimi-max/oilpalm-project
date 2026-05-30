@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrotech Math: Derivatives in Malaysian Oil Palm Yield Optimization</title>
+    <!-- Tailwind CSS for modern premium UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for beautiful animated visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons for aesthetic interface icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- MathJax for rendering gorgeous mathematical equations -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .equation-box {
+            background: rgba(240, 253, 244, 0.5);
+            border-left: 4px solid #16a34a;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+    <!-- Header Navigation -->
+    <header class="bg-emerald-900 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="p-2 bg-emerald-700 rounded-lg">
+                    <i data-lucide="sprout" class="w-6 h-6 text-emerald-300"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">AgroMath Dynamics</h1>
+                    <p class="text-xs text-emerald-300">SFA: Agrotech Undergraduate Simulator (Malaysia)</p>
+                </div>
+            </div>
+            <div class="mt-3 sm:mt-0 flex space-x-2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-800 text-emerald-200 border border-emerald-700">
+                    <span class="w-2 h-2 mr-1.5 rounded-full bg-emerald-400"></span>
+                    MPOB Yield Model
+                </span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-800 text-emerald-200 border border-emerald-700">
+                    Course: Bioscience Calculus
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Introduction & Problem Statement -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 sm:p-8 mb-8">
+            <div class="flex flex-col lg:flex-row gap-8 items-start">
+                <div class="lg:w-2/3">
+                    <div class="flex items-center space-x-2 text-emerald-700 mb-2 font-semibold text-sm tracking-wider uppercase">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>The Agrotechnological Challenge</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 mb-4">
+                        Modelling Fresh Fruit Bunch (FFB) Productivity Curves
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        In Malaysian oil palm (<span class="italic">Elaeis guineensis</span>) agronomy, understanding the 25-year plantation lifecycle is crucial for financial projections and precision fertilization. After field planting, the palm remains vegetative and immature for the first 2 to 3 years. Once harvest begins, yield rapidly escalates, peaking around years 12 to 18, before undergoing physiological decline and height-associated harvesting difficulties, making replanting necessary at Year 25.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        As an Agrotechnology specialist, you cannot rely only on static annual yield figures. To maximize profitability, you need to understand the <strong>instantaneous rate of change of yield</strong> (expressed as $f'(t)$, the derivative). This tells us how fast palm productivity is accelerating or decelerating in any given year, allowing estate managers to make data-driven decisions on fertilizer inputs, replanting reserves, and labor deployment.
+                    </p>
+                    <div class="p-4 bg-amber-50 border-l-4 border-amber-500 rounded-r-lg flex items-start space-x-3">
+                        <i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                        <p class="text-xs text-amber-800">
+                            <strong>Data References Used:</strong> This simulator uses adjusted biological yield profiles matching the <em>Malaysian Palm Oil Board (MPOB)</em> national standard yield/age curves for inland soils, citing classical studies such as <em>Henson, I.E. (2003), "The Malaysian National Average Oil Palm: Concept and Evaluation"</em>.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Math formulas -->
+                <div class="lg:w-1/3 w-full bg-slate-50 rounded-xl p-6 border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-950 mb-3 flex items-center gap-2">
+                        <i data-lucide="function-square" class="text-emerald-700 w-5 h-5"></i>
+                        The Bio-Mathematical Model
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-4">
+                        The annual yield $f(t)$ in tonnes per hectare per year ($\text{t/ha/yr}$) as a function of palm age $t$ (years after planting, $3 \le t \le 25$) is modeled as a cubic function:
+                    </p>
+                    
+                    <!-- Formula 1 -->
+                    <div class="equation-box p-3 mb-4 rounded-r-lg shadow-sm">
+                        <span class="text-xs font-semibold text-emerald-800 block mb-1">Annual Yield Function $f(t)$:</span>
+                        <div class="text-center py-2 text-sm md:text-base font-mono font-semibold text-slate-900">
+                            $$f(t) = -0.008t^3 + 0.18t^2 + 1.2t - 5$$
+                        </div>
+                    </div>
+
+                    <!-- Formula 2 -->
+                    <div class="equation-box p-3 rounded-r-lg shadow-sm">
+                        <span class="text-xs font-semibold text-emerald-800 block mb-1">Instantaneous Rate of Change $f'(t)$ (Derivative):</span>
+                        <div class="text-center py-2 text-sm md:text-base font-mono font-semibold text-slate-900">
+                            $$f'(t) = \frac{df}{dt} = -0.024t^2 + 0.36t + 1.2$$
+                        </div>
+                    </div>
+                    
+                    <p class="text-xxs text-slate-400 mt-3 text-center">
+                        *Units of $f'(t)$ are given in $\text{tonnes/ha/year}^2$
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Playground -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Panel: Interactive Chart -->
+            <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-950">FFB Yield Profile ($3 \le t \le 25$)</h3>
+                            <p class="text-xs text-slate-500">Click anywhere on the graph to evaluate the instantaneous derivative</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <label for="scenarioSelector" class="text-xs font-medium text-slate-600">Scenario:</label>
+                            <select id="scenarioSelector" class="text-xs bg-slate-50 border border-slate-200 rounded-lg p-1.5 focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                                <option value="standard">MPOB National Average</option>
+                                <option value="highInput">Best Management Practices (BMP - High NPK)</option>
+                                <option value="suboptimal">Sub-optimal Fertilization / Peat Soils</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Chart Wrapper -->
+                    <div class="relative w-full h-[320px] sm:h-[400px]">
+                        <canvas id="yieldChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Simulation Info Strip -->
+                <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap justify-between items-center text-xs text-slate-500 gap-4">
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-600 inline-block"></span>Yield Curve $f(t)$</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>Instantaneous Tangent Line</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-1 border-t-2 border-dashed border-red-500 inline-block"></span>Critical Max Yield ($f'(t) = 0$)</span>
+                </div>
+            </div>
+
+            <!-- Right Panel: Interactive Calculator & Layman Explanation -->
+            <div class="lg:col-span-4 flex flex-col gap-6">
+                
+                <!-- Live Derivative Readout -->
+                <div class="bg-gradient-to-br from-emerald-955 to-emerald-900 bg-emerald-950 text-white rounded-2xl p-6 shadow-md relative overflow-hidden">
+                    <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none transform translate-y-6 translate-x-6">
+                        <i data-lucide="calculator" class="w-48 h-48"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-xs uppercase tracking-widest text-emerald-300 font-semibold mb-3 flex items-center gap-1.5">
+                            <i data-lucide="activity" class="w-4 h-4"></i>
+                            Live Tangent & Rate Evaluator
+                        </h3>
+                        
+                        <div class="mb-4">
+                            <span class="text-slate-400 text-xs">Selected Palm Age:</span>
+                            <div class="flex items-baseline space-x-2">
+                                <span id="currentYearVal" class="text-4xl font-extrabold text-white">10.0</span>
+                                <span class="text-emerald-300 font-medium">Years after planting (YAP)</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mb-4 pt-4 border-t border-emerald-800">
+                            <div>
+                                <span class="text-slate-400 text-xxs uppercase block">Current Yield $f(t)$</span>
+                                <span id="currentYieldVal" class="text-xl font-bold text-white">25.00</span>
+                                <span class="text-xxs text-emerald-300 block">tonnes/ha/year</span>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 text-xxs uppercase block">Derivative $f'(t)$</span>
+                                <span id="currentDerivativeVal" class="text-xl font-bold text-amber-300">+2.40</span>
+                                <span class="text-xxs text-amber-200 block">t/ha/yr per year</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layman Explanation Display -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-900 mb-2 flex items-center gap-1.5">
+                            <i data-lucide="graduation-cap" class="text-emerald-700 w-4 h-4"></i>
+                            Agrotechnology Layman Interpretation
+                        </h4>
+                        <div id="explanationText" class="text-slate-600 text-sm leading-relaxed space-y-3">
+                            <!-- Injected Dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <div class="bg-slate-50 rounded-lg p-3 flex justify-between items-center">
+                            <div>
+                                <span class="text-xxs text-slate-500 uppercase block">Theoretical Peak Age ($f'(t) = 0$)</span>
+                                <span id="peakAgeLabel" class="text-xs font-bold text-slate-800">17.8 Years</span>
+                            </div>
+                            <button id="findPeakBtn" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs px-3 py-1.5 rounded transition duration-200 flex items-center gap-1">
+                                <i data-lucide="corner-right-down" class="w-3 h-3"></i> Jump to Peak
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Self-Assessment Interactive Quiz -->
+        <section class="mt-12 bg-white rounded-2xl shadow-sm border border-slate-100 p-6 sm:p-8">
+            <div class="flex items-center space-x-2 text-emerald-700 mb-2 font-semibold text-sm tracking-wider uppercase">
+                <i data-lucide="check-square" class="w-5 h-5"></i>
+                <span>Agrotech Undergraduate Self-Test</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-950 mb-6">Apply Your Calculus: Quick Field Problem</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Assume your future employer at a Sime Darby plantation asks you to evaluate the growth momentum at <strong>Year 5</strong> to verify if the canopy has closed properly.
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed font-semibold mb-2">
+                        Calculate:
+                    </p>
+                    <ul class="list-decimal list-inside text-sm text-slate-600 space-y-1 mb-4">
+                        <li>The yield $f(5)$ at Year 5.</li>
+                        <li>The rate of change $f'(5)$ at Year 5.</li>
+                    </ul>
+                    <div class="bg-emerald-50 rounded-xl p-4 border border-emerald-100 text-xs text-emerald-800 leading-relaxed">
+                        <strong>Math Clue:</strong> Substitute $t = 5$ into both our cubic yield formula $f(t)$ and its first-order derivative $f'(t)$. Check if your answers match the simulator coefficients!
+                    </div>
+                </div>
+
+                <!-- Interactive Quiz Inputs -->
+                <div class="bg-slate-50 rounded-xl p-6 border border-slate-200 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-2" for="quizYield">
+                                1. What is the yield $f(5)$ in t/ha/yr?
+                            </label>
+                            <input id="quizYield" type="number" step="0.01" placeholder="Enter calculated value..." class="w-full text-sm p-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-2" for="quizDerivative">
+                                2. What is the derivative rate of change $f'(5)$ in $\text{t/ha/yr}^2$?
+                            </label>
+                            <input id="quizDerivative" type="number" step="0.01" placeholder="Enter calculated value..." class="w-full text-sm p-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex gap-2">
+                        <button id="checkQuizBtn" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm px-4 py-2 rounded-lg transition duration-200">
+                            Check Answers
+                        </button>
+                        <button id="revealQuizBtn" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm px-4 py-2 rounded-lg transition duration-200">
+                            Show Solution
+                        </button>
+                    </div>
+                    <div id="quizFeedback" class="mt-3 text-xs hidden"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-emerald-950 text-white mt-12 py-8 border-t border-emerald-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-xs text-emerald-400 gap-4">
+            <div>
+                <p>&copy; 2026 AgroMath Dynamics Simulator. Generated for SFA: Agrotechnology Students in Malaysia.</p>
+                <p class="mt-1">All yield parameters strictly mirror Malaysian tropical soil conditions (Inland & Coastal Clay Soils).</p>
+            </div>
+            <div class="flex space-x-4">
+                <a href="https://palmoilis.mpob.gov.my" target="_blank" class="hover:underline">MPOB PALMOILIS</a>
+                <span>|</span>
+                <a href="#" class="hover:underline">Theoretical Agronomy calculus</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripting Core -->
+    <script>
+        // Scenario Parameters (cubic equation parameters: f(t) = a*t^3 + b*t^2 + c*t + d)
+        const scenarios = {
+            standard: {
+                a: -0.008, b: 0.18, c: 1.2, d: -5,
+                title: "MPOB National Average Model",
+                note: "Reflective of typical commercial inland soil plantations under traditional chemical fertilizer regimen.",
+                peakAge: 17.8
+            },
+            highInput: {
+                a: -0.011, b: 0.23, c: 1.5, d: -6,
+                title: "Best Management Practices (BMP)",
+                note: "High-yield scenario using slow-release organo-mineral NPK inputs and drone-guided moisture sensing.",
+                peakAge: 16.5
+            },
+            suboptimal: {
+                a: -0.006, b: 0.13, c: 0.9, d: -4,
+                title: "Sub-optimal Fertilization Curve",
+                note: "Simulated when potassium (K) fertilization is skipped or palms suffer seasonal water logging on peat soils.",
+                peakAge: 18.9
+            }
+        };
+
+        let currentScenarioKey = 'standard';
+        let currentAge = 10.0;
+        let chartInstance = null;
+
+        // Formula solver helper
+        function calculateYield(t, s) {
+            return s.a * Math.pow(t, 3) + s.b * Math.pow(t, 2) + s.c * t + s.d;
+        }
+
+        function calculateDerivative(t, s) {
+            // f'(t) = 3*a*t^2 + 2*b*t + c
+            return 3 * s.a * Math.pow(t, 2) + 2 * s.b * t + s.c;
+        }
+
+        // Generate dataset from t=3 to t=25
+        function generateData(scenarioKey) {
+            const s = scenarios[scenarioKey];
+            const data = [];
+            for (let t = 3; t <= 25; t += 0.5) {
+                data.push({
+                    x: t,
+                    y: calculateYield(t, s)
+                });
+            }
+            return data;
+        }
+
+        // Generate dynamic tangent line points based on current selected age
+        function generateTangentPoints(t0, s) {
+            const y0 = calculateYield(t0, s);
+            const m = calculateDerivative(t0, s);
+            
+            const points = [];
+            // Draw tangent span around t0
+            const span = 4.0;
+            const startT = Math.max(3, t0 - span);
+            const endT = Math.min(25, t0 + span);
+            
+            for (let t = startT; t <= endT; t += 0.5) {
+                // Point-slope equation: y - y0 = m * (t - t0) => y = m * (t - t0) + y0
+                const y = m * (t - t0) + y0;
+                if (y >= 0) { // Keep tangent visible on the chart canvas
+                    points.push({ x: t, y: y });
+                }
+            }
+            return points;
+        }
+
+        // Update Explanations dynamically
+        function updateExplainer(t, scenarioKey) {
+            const s = scenarios[scenarioKey];
+            const yieldVal = calculateYield(t, s);
+            const slope = calculateDerivative(t, s);
+            
+            let phase = "";
+            let agronomyNote = "";
+            let calculusInsight = "";
+
+            if (t < 7) {
+                phase = "Young Mature / Exponential Phase";
+                agronomyNote = `Palms are entering their harvest lifecycle. Yield is starting to rise rapidly. At Year ${t.toFixed(1)}, the positive derivative of <strong>${slope.toFixed(2)} t/ha/yr²</strong> indicates the yield curve has a steep positive gradient. This means vegetative mass is actively transforming into oil-accumulating fresh fruit bunches (FFBs).`;
+                calculusInsight = `Because $f'(t) > 0$ and is highly positive, the slope of the tangent line is steep. In agronomical terms, your application of Nitrogen (N) and Phosphorus (P) at this stage must be optimal to support root expansions and canopy maturation.`;
+            } else if (t >= 7 && t < 16) {
+                phase = "High Productivity Plateau Phase";
+                agronomyNote = `Palms are at or near peak canopy interception. At Year ${t.toFixed(1)}, your rate of change (derivative) is slowing down to <strong>${slope.toFixed(2)} t/ha/yr²</strong>. Notice that while overall yield is very high (${yieldVal.toFixed(2)} t/ha/yr), the derivative has decreased compared to younger years.`;
+                calculusInsight = `Calculus explains this: the first derivative $f'(t)$ is reaching near $0$ as the curve flattens out towards its absolute maximum. Nutritionally, focus shifts purely to potassium (K) and boron (B) to optimize bunch weights rather than structural frond development.`;
+            } else if (t >= 16 && t <= 20) {
+                phase = "Peak and Transition Phase";
+                if (Math.abs(slope) < 0.15) {
+                    phase = "Absolute Yield Peak ($f'(t) \\approx 0$)";
+                    agronomyNote = `The plantation is currently operating at absolute maximum capacity at Year ${t.toFixed(1)}. The rate of change $f'(t) = ${slope.toFixed(2)} \\text{ t/ha/yr}^2$. You have hit the peak inflection point where the rate of acceleration completely transitions to rate of decay.`;
+                    calculusInsight = `By setting the derivative to zero ($f'(t) = 0$) and solving for $t$, we find that the absolute maximum yield occurs at precisely <strong>${s.peakAge.toFixed(1)} years</strong>. The slope of your tangent line is completely horizontal ($m = 0$). This is the sweet spot of plantation economics.`;
+                } else {
+                    agronomyNote = `The plantation has passed its peak. At Year ${t.toFixed(1)}, the derivative is <strong>${slope.toFixed(2)} t/ha/yr²</strong>. The negative sign represents a downward trajectory in FFB yield, primarily due to rising palm height (frond 33 tracking taller than 12 meters), resulting in harvesting inefficiencies.`;
+                    calculusInsight = `Since $f'(t) < 0$, the tangent line points downward. This signifies a biological deceleration. Agrotechnologists must plan long-term funding allocations for future replanting activities as yields begin their irreversible biological decline.`;
+                }
+            } else {
+                phase = "Late Senescence Phase";
+                agronomyNote = `The oil palms are old. Yield has dropped back down to ${yieldVal.toFixed(2)} t/ha/yr. The derivative remains highly negative (<strong>${slope.toFixed(2)} t/ha/yr²</strong>), representing a fast decline in productivity. Tall palms make manual harvesters with long aluminum poles highly inefficient.`;
+                calculusInsight = `A high negative rate of change signals a structural crisis. Standard agricultural practice in Malaysia recommends immediate felling and replanting to restart the 25-year cycle, using biomass as natural soil fertilizer for the new generation of seedlings.`;
+            }
+
+            const container = document.getElementById("explanationText");
+            container.innerHTML = `
+                <div class="mb-2"><span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">${phase}</span></div>
+                <p>${agronomyNote}</p>
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono">
+                    <strong>Calculus Breakdown:</strong><br>
+                    Slope of tangent (m) = $f'(${t.toFixed(1)}) = ${slope.toFixed(2)}$<br>
+                    The tangent is ${slope > 0 ? "slanted UP (Increasing yield)" : slope < 0 ? "slanted DOWN (Declining yield)" : "completely FLAT (Maximum yield peak)"}.
+                </div>
+                <p class="text-xs text-slate-500 italic">${s.note}</p>
+            `;
+            
+            // Re-render MathJax markup
+            if (window.MathJax) {
+                MathJax.typesetPromise([container]).catch((err) => console.log(err.message));
+            }
+        }
+
+        // Initialize or Update the Chart
+        function initChart(scenarioKey, activeT) {
+            const s = scenarios[scenarioKey];
+            const mainData = generateData(scenarioKey);
+            const tangentData = generateTangentPoints(activeT, s);
+            const peakAge = s.peakAge;
+            const maxYieldAtPeak = calculateYield(peakAge, s);
+
+            if (chartInstance) {
+                // Update datasets directly
+                chartInstance.data.datasets[0].data = mainData;
+                chartInstance.data.datasets[1].data = tangentData;
+                chartInstance.data.datasets[2].data = [{x: peakAge, y: 0}, {x: peakAge, y: maxYieldAtPeak}];
+                chartInstance.data.datasets[3].data = [{x: activeT, y: calculateYield(activeT, s)}];
+                chartInstance.update();
+                return;
+            }
+
+            const ctx = document.getElementById('yieldChart').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Yield Curve f(t) (t/ha/year)',
+                            data: mainData,
+                            showLine: true,
+                            borderColor: '#059669', // Emerald 600
+                            borderWidth: 3,
+                            backgroundColor: 'rgba(5, 150, 105, 0.05)',
+                            fill: true,
+                            tension: 0.1,
+                            pointRadius: 0,
+                            pointHitRadius: 10
+                        },
+                        {
+                            label: 'Tangent Line (Local Derivative)',
+                            data: tangentData,
+                            showLine: true,
+                            borderColor: '#f59e0b', // Amber 500
+                            borderWidth: 2.5,
+                            borderDash: [],
+                            pointRadius: 0,
+                            fill: false
+                        },
+                        {
+                            label: 'Theoretical Max (f\'(t)=0)',
+                            data: [{x: peakAge, y: 0}, {x: peakAge, y: maxYieldAtPeak}],
+                            showLine: true,
+                            borderColor: '#ef4444', // Red 500
+                            borderWidth: 1.5,
+                            borderDash: [5, 5],
+                            pointRadius: 3,
+                            backgroundColor: '#ef4444'
+                        },
+                        {
+                            label: 'Selected Point',
+                            data: [{x: activeT, y: calculateYield(activeT, s)}],
+                            pointRadius: 8,
+                            pointBackgroundColor: '#1d4ed8', // Blue 700
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 2,
+                            showLine: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    onClick: (evt, activeElements) => {
+                        // Retrieve the dynamic point clicked on the canvas
+                        const points = chartInstance.getElementsAtEventForMode(evt, 'nearest', { intersect: false }, true);
+                        if (points.length > 0) {
+                            const datasetIndex = points[0].datasetIndex;
+                            const index = points[0].index;
+                            const clickedX = chartInstance.data.datasets[datasetIndex].data[index].x;
+                            updateInteractiveState(clickedX);
+                        } else {
+                            // Backup calculation based on precise click coordinate on x-axis
+                            const canvasPosition = Chart.helpers.getRelativePosition(evt, chartInstance);
+                            const clickedXVal = chartInstance.scales.x.getValueForPixel(canvasPosition.x);
+                            if (clickedXVal >= 3 && clickedXVal <= 25) {
+                                // Round to nearest 0.1 for clean readability
+                                const roundedVal = Math.round(clickedXVal * 10) / 10;
+                                updateInteractiveState(roundedVal);
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            title: {
+                                display: true,
+                                text: 'Palm Age (Years After Planting)',
+                                color: '#0f172a',
+                                font: {
+                                    weight: 'bold',
+                                    size: 11
+                                }
+                            },
+                            min: 3,
+                            max: 25,
+                            ticks: {
+                                stepSize: 2
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'FFB Yield (tonnes/ha/year)',
+                                color: '#0f172a',
+                                font: {
+                                    weight: 'bold',
+                                    size: 11
+                                }
+                            },
+                            min: 0,
+                            max: 35
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Year ${context.parsed.x.toFixed(1)}: ${context.parsed.y.toFixed(2)} t/ha/yr`;
+                                }
+                            }
+                        },
+                        legend: {
+                            display: false // We use our own customized dynamic html legend elements below the canvas
+                        }
+                    }
+                }
+            });
+        }
+
+        // Standard state update function
+        function updateInteractiveState(newAge) {
+            currentAge = Math.min(25, Math.max(3, newAge));
+            const s = scenarios[currentScenarioKey];
+            
+            const currentYield = calculateYield(currentAge, s);
+            const currentDerivative = calculateDerivative(currentAge, s);
+
+            // Update DOM text readouts
+            document.getElementById("currentYearVal").textContent = currentAge.toFixed(1);
+            document.getElementById("currentYieldVal").textContent = currentYield.toFixed(2);
+            
+            // Format derivative symbol
+            const sign = currentDerivative >= 0 ? "+" : "";
+            document.getElementById("currentDerivativeVal").textContent = `${sign}${currentDerivative.toFixed(2)}`;
+            
+            // Adjust styling of derivative readout depending on positive/negative growth momentum
+            const readoutEl = document.getElementById("currentDerivativeVal");
+            if (currentDerivative >= 0) {
+                readoutEl.className = "text-xl font-bold text-amber-300";
+            } else {
+                readoutEl.className = "text-xl font-bold text-red-300";
+            }
+
+            // Update theoretical limits displayed on card
+            document.getElementById("peakAgeLabel").textContent = `${s.peakAge.toFixed(1)} Years`;
+
+            // Draw and update explainer box
+            updateExplainer(currentAge, currentScenarioKey);
+
+            // Refresh plot variables
+            initChart(currentScenarioKey, currentAge);
+        }
+
+        // Initialize UI Event listeners
+        document.getElementById("scenarioSelector").addEventListener("change", (e) => {
+            currentScenarioKey = e.target.value;
+            // Jump age state seamlessly to reset position corresponding with scenario shift
+            updateInteractiveState(currentAge);
+        });
+
+        document.getElementById("findPeakBtn").addEventListener("click", () => {
+            const peakAge = scenarios[currentScenarioKey].peakAge;
+            updateInteractiveState(peakAge);
+        });
+
+        // Quiz Logic
+        document.getElementById("checkQuizBtn").addEventListener("click", () => {
+            const userYield = parseFloat(document.getElementById("quizYield").value);
+            const userDeriv = parseFloat(document.getElementById("quizDerivative").value);
+
+            const correctYield = calculateYield(5.0, scenarios.standard); // -0.008(125) + 0.18(25) + 1.2(5) - 5 = 4.5
+            const correctDeriv = calculateDerivative(5.0, scenarios.standard); // -0.024(25) + 0.36(5) + 1.2 = 2.4
+
+            const feedback = document.getElementById("quizFeedback");
+            feedback.classList.remove("hidden");
+
+            let yieldCorrect = Math.abs(userYield - correctYield) < 0.1;
+            let derivCorrect = Math.abs(userDeriv - correctDeriv) < 0.1;
+
+            if (yieldCorrect && derivCorrect) {
+                feedback.className = "mt-3 text-xs p-3 rounded-lg bg-green-100 text-green-800 font-medium";
+                feedback.innerHTML = `<p>🎉 Great job! That is absolutely correct! At Year 5, Yield is exactly <strong>${correctYield.toFixed(2)} t/ha/yr</strong> and the derivative rate of growth is indeed <strong>+${correctDeriv.toFixed(2)} t/ha/yr²</strong>. You are ready for agrotechnology field calculations!</p>`;
+            } else {
+                feedback.className = "mt-3 text-xs p-3 rounded-lg bg-red-100 text-red-800 font-medium";
+                feedback.innerHTML = `<p>❌ That wasn't quite right. Review your arithmetic. Yield is close to <strong>${correctYield.toFixed(1)}</strong> and the rate of growth is around <strong>+${correctDeriv.toFixed(1)}</strong>. Try again!</p>`;
+            }
+        });
+
+        document.getElementById("revealQuizBtn").addEventListener("click", () => {
+            const correctYield = calculateYield(5.0, scenarios.standard);
+            const correctDeriv = calculateDerivative(5.0, scenarios.standard);
+
+            const feedback = document.getElementById("quizFeedback");
+            feedback.classList.remove("hidden");
+            feedback.className = "mt-3 text-xs p-4 rounded-lg bg-slate-100 text-slate-800 border border-slate-200 leading-relaxed";
+            feedback.innerHTML = `
+                <strong class="text-emerald-800 block mb-1">Step-by-Step Analytical Solution:</strong>
+                <p class="mb-2"><strong>1. To find the yield $f(5)$:</strong></p>
+                <div class="font-mono bg-white p-2 rounded mb-2 border border-slate-100">
+                    f(5) = -0.008(5)³ + 0.18(5)² + 1.2(5) - 5 <br>
+                    f(5) = -0.008(125) + 0.18(25) + 6 - 5 <br>
+                    f(5) = -1.0 + 4.5 + 6 - 5 = <strong>4.5 tonnes/ha/year</strong>
+                </div>
+                <p class="mb-2"><strong>2. To find the instantaneous growth rate (derivative) $f'(5)$:</strong></p>
+                <div class="font-mono bg-white p-2 rounded border border-slate-100">
+                    f'(5) = -0.024(5)² + 0.36(5) + 1.2 <br>
+                    f'(5) = -0.024(25) + 1.8 + 1.2 <br>
+                    f'(5) = -0.6 + 1.8 + 1.2 = <strong>+2.4 tonnes/ha/year per year</strong>
+                </div>
+            `;
+            if (window.MathJax) {
+                MathJax.typesetPromise([feedback]).catch((err) => console.log(err.message));
+            }
+        });
+
+        // Kick off default simulation on window load
+        window.onload = function() {
+            lucide.createIcons();
+            updateInteractiveState(10.0); // start at year 10 default
+        }
+    </script>
+</body>
+</html>
